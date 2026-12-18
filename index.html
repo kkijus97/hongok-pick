@@ -277,12 +277,13 @@ function renderChips() {
 
 /* ── 검색 매칭 ── */
 function matches(p, raw) {
+  const tokens = String(raw).toLowerCase().replace(/#/g, "").split(/[\s,]+/).filter(Boolean);
   const q = norm(raw).replace(/^#/, "");
   if (!q) return true;
   // 숫자만 입력하면 상품 번호로 정확히 찾기 (예: "2" → #2)
   if (/^[0-9]+$/.test(q)) return String(p.no) === q;
   const hay = norm([p.no, p.name, p.keywords, p.category, p.review].join(" "));
-  return q.split(/[\s,]+/).filter(Boolean).every(t => hay.includes(norm(t)));
+  return tokens.every(t => hay.includes(norm(t)));
 }
 
 /* ── 카드 그리기 ── */
